@@ -1,0 +1,629 @@
+Below is the **full updated responsive digital wedding invitation card code** with:
+
+✅ Perfect mobile responsive alignment
+✅ Beautiful royal dark-maroon + gold wedding theme
+✅ Firecracker celebration animation
+✅ Floating lights & sparkles
+✅ Wedding band musicians / clarinet players at bottom
+✅ Animated decorative elements
+✅ Premium modern structure
+✅ Smooth entrance animations
+✅ Stylish bride & groom section
+✅ Royal glassmorphism card design
+✅ Optimized for mobile devices
+
+Based on your uploaded code structure 
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Sagar & Nisha Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+background:
+linear-gradient(rgba(20,0,0,.78),rgba(20,0,0,.82)),
+url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1200');
+background-size:cover;
+background-position:center;
+min-height:100vh;
+position:relative;
+}
+
+/* ================= FIREWORKS ================= */
+
+.firework{
+position:absolute;
+width:4px;
+height:4px;
+border-radius:50%;
+animation:explode 1.5s infinite;
+}
+
+.firework:nth-child(1){
+top:15%;
+left:20%;
+background:#ffd700;
+animation-delay:0s;
+}
+
+.firework:nth-child(2){
+top:25%;
+right:20%;
+background:#ff5e5e;
+animation-delay:.7s;
+}
+
+.firework:nth-child(3){
+top:10%;
+left:50%;
+background:#fff;
+animation-delay:1.2s;
+}
+
+@keyframes explode{
+
+0%{
+box-shadow:
+0 0 #fff;
+opacity:1;
+}
+
+100%{
+box-shadow:
+0 -80px #ffd700,
+60px -60px #ff4d4d,
+80px 0 #fff,
+60px 60px #ffb703,
+0 80px #ffd700,
+-60px 60px #ff4d4d,
+-80px 0 #fff,
+-60px -60px #ffb703;
+opacity:0;
+}
+
+}
+
+/* ================= FLOATING LIGHTS ================= */
+
+.light{
+position:absolute;
+width:8px;
+height:8px;
+background:#ffd700;
+border-radius:50%;
+opacity:.8;
+animation:floatLight linear infinite;
+}
+
+@keyframes floatLight{
+
+0%{
+transform:translateY(100vh) scale(0);
+}
+
+100%{
+transform:translateY(-120vh) scale(1.5);
+}
+
+}
+
+/* ================= MAIN CARD ================= */
+
+.wrapper{
+width:100%;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+position:relative;
+z-index:2;
+}
+
+.card{
+
+width:100%;
+max-width:430px;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,.12),
+rgba(255,255,255,.04)
+);
+
+backdrop-filter:blur(12px);
+
+border:1px solid rgba(255,215,0,.3);
+
+border-radius:35px;
+
+padding:28px 24px 40px;
+
+position:relative;
+
+overflow:hidden;
+
+box-shadow:
+0 0 30px rgba(255,215,0,.25),
+0 20px 50px rgba(0,0,0,.6);
+
+animation:cardEntry 1.5s ease;
+
+}
+
+/* golden border glow */
+
+.card::before{
+content:'';
+position:absolute;
+inset:0;
+padding:2px;
+border-radius:35px;
+background:linear-gradient(45deg,#ffd700,#ffcc70,#fff0b3,#ffd700);
+-webkit-mask:
+linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+-webkit-mask-composite:xor;
+mask-composite:exclude;
+animation:borderMove 4s linear infinite;
+}
+
+@keyframes borderMove{
+100%{
+filter:hue-rotate(360deg);
+}
+}
+
+@keyframes cardEntry{
+from{
+opacity:0;
+transform:translateY(60px) scale(.9);
+}
+to{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+}
+
+/* ================= TOP DECOR ================= */
+
+.top-icon{
+text-align:center;
+font-size:70px;
+margin-bottom:15px;
+animation:rotateIcon 8s linear infinite;
+}
+
+@keyframes rotateIcon{
+100%{
+transform:rotate(360deg);
+}
+}
+
+.invite{
+text-align:center;
+color:#fff0c9;
+font-size:15px;
+letter-spacing:2px;
+margin-bottom:15px;
+}
+
+.names{
+
+text-align:center;
+margin-top:10px;
+margin-bottom:25px;
+
+}
+
+.bride,
+.groom{
+
+font-family:'Great Vibes',cursive;
+font-size:64px;
+color:#ffd700;
+line-height:1.1;
+text-shadow:0 0 20px rgba(255,215,0,.4);
+
+}
+
+.and{
+font-size:34px;
+color:#fff;
+margin:5px 0;
+}
+
+/* ================= QUOTE ================= */
+
+.quote{
+
+text-align:center;
+color:#fff;
+font-size:15px;
+line-height:1.8;
+margin-bottom:30px;
+padding:0 10px;
+
+}
+
+/* ================= EVENT BOX ================= */
+
+.event-box{
+
+background:rgba(255,255,255,.08);
+
+border:1px solid rgba(255,215,0,.2);
+
+padding:22px 18px;
+
+border-radius:24px;
+
+margin-bottom:22px;
+
+text-align:center;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.event-box::after{
+
+content:'';
+
+position:absolute;
+
+top:0;
+left:-100%;
+
+width:100%;
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.18),
+transparent
+);
+
+animation:shine 4s infinite;
+
+}
+
+@keyframes shine{
+
+100%{
+left:120%;
+}
+
+}
+
+.event-title{
+
+font-family:'Cinzel',serif;
+
+font-size:22px;
+
+color:#ffd700;
+
+margin-bottom:14px;
+
+letter-spacing:1px;
+
+}
+
+.date{
+
+font-size:18px;
+color:#fff;
+margin-bottom:8px;
+font-weight:500;
+
+}
+
+.time{
+
+font-size:15px;
+color:#ffe9b1;
+margin-bottom:10px;
+
+}
+
+.venue{
+
+font-size:15px;
+line-height:1.7;
+color:#ffffffd9;
+
+}
+
+/* ================= BAND SECTION ================= */
+
+.band-section{
+
+margin-top:35px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:flex-end;
+
+gap:18px;
+
+flex-wrap:wrap;
+
+}
+
+.musician{
+
+font-size:48px;
+
+animation:bounce 1.5s infinite;
+
+filter:drop-shadow(0 0 10px rgba(255,215,0,.4));
+
+}
+
+.musician:nth-child(2){
+animation-delay:.2s;
+}
+
+.musician:nth-child(3){
+animation-delay:.4s;
+}
+
+.musician:nth-child(4){
+animation-delay:.6s;
+}
+
+@keyframes bounce{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-12px);
+}
+
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+
+text-align:center;
+
+margin-top:30px;
+
+color:#fff0c9;
+
+font-size:14px;
+
+line-height:1.8;
+
+}
+
+/* ================= SPARKLES ================= */
+
+.sparkle{
+
+position:absolute;
+
+color:#ffd700;
+
+font-size:18px;
+
+animation:twinkle 2s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+0%{
+opacity:.2;
+transform:scale(.8);
+}
+
+100%{
+opacity:1;
+transform:scale(1.3);
+}
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:480px){
+
+.card{
+padding:24px 18px 35px;
+}
+
+.bride,
+.groom{
+font-size:52px;
+}
+
+.event-title{
+font-size:20px;
+}
+
+.top-icon{
+font-size:58px;
+}
+
+.band-section{
+gap:10px;
+}
+
+.musician{
+font-size:40px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FIREWORKS -->
+
+<div class="firework"></div>
+<div class="firework"></div>
+<div class="firework"></div>
+
+<!-- FLOATING LIGHTS -->
+
+<script>
+
+for(let i=0;i<35;i++){
+
+let light=document.createElement('div');
+
+light.classList.add('light');
+
+light.style.left=Math.random()*100+'%';
+
+light.style.animationDuration=
+(5+Math.random()*10)+'s';
+
+light.style.animationDelay=
+Math.random()*5+'s';
+
+document.body.appendChild(light);
+
+}
+
+</script>
+
+<!-- SPARKLES -->
+
+<div class="sparkle" style="top:10%;left:10%;">✦</div>
+<div class="sparkle" style="top:18%;right:12%;">✦</div>
+<div class="sparkle" style="bottom:20%;left:8%;">✦</div>
+<div class="sparkle" style="bottom:14%;right:10%;">✦</div>
+
+<!-- MAIN CARD -->
+
+<div class="wrapper">
+
+<div class="card">
+
+<div class="top-icon">🪔</div>
+
+<div class="invite">
+TOGETHER WITH THEIR FAMILIES
+</div>
+
+<div class="names">
+
+<div class="bride">Nisha</div>
+
+<div class="and">&</div>
+
+<div class="groom">Sagar</div>
+
+</div>
+
+<div class="quote">
+✨ Two hearts, one beautiful journey, and a lifetime of love begins here ✨
+</div>
+
+<!-- WEDDING -->
+
+<div class="event-box">
+
+<div class="event-title">
+💍 Wedding Ceremony
+</div>
+
+<div class="date">
+14 May 2026
+</div>
+
+<div class="time">
+11:30 AM onwards
+</div>
+
+<div class="venue">
+Om Mangal Karyalaya<br>
+Balapur Road, Akola
+</div>
+
+</div>
+
+<!-- RECEPTION -->
+
+<div class="event-box">
+
+<div class="event-title">
+🎉 Reception
+</div>
+
+<div class="date">
+15 May 2026
+</div>
+
+<div class="time">
+7:00 PM onwards
+</div>
+
+<div class="venue">
+Renuka Mangalam<br>
+Ram Nagar, Patur, Akola
+</div>
+
+</div>
+
+<!-- BAND SECTION -->
+
+<div class="band-section">
+
+<div class="musician">🎷</div>
+<div class="musician">🎺</div>
+<div class="musician">🥁</div>
+<div class="musician">🎶</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+🌸 Save The Date 🌸<br>
+
+With Love & Blessings<br>
+
+Sagar ❤️ Nisha
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
+```

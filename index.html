@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nisha & Sagar — Royal Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel+Decorative:wght@400;700;900&family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #d4a843;
+    --gold-light: #f0cc6e;
+    --gold-dark: #a07828;
+    --royal-maroon: #4a0404;
+    --deep-maroon: #2d0202;
+    --cream: #fdf6e3;
+    --ivory: #faf3dc;
+    --text-dark: #3d2008;
+    --text-light: #8b6520;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep-maroon);
+    min-height: 100vh;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* ===== BACKGROUND PATTERN ===== */
+  .bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(212,168,67,0.1) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(212,168,67,0.1) 0%, transparent 40%),
+      var(--deep-maroon);
+    z-index: 1;
+  }
+  
+  .bg-pattern {
+    position: fixed;
+    inset: 0;
+    opacity: 0.15;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l15 30-15 30-15-30z' fill='%23d4a843' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+    z-index: 2;
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .main-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1200px;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* ===== THE CARD ===== */
+  .invitation-card {
+    width: 100%;
+    max-width: 600px;
+    background: var(--cream);
+    position: relative;
+    padding: 60px 40px;
+    border-radius: 8px;
+    box-shadow: 
+      0 0 0 2px var(--gold),
+      0 0 0 10px rgba(212, 168, 67, 0.2),
+      0 30px 60px rgba(0,0,0,0.5);
+    overflow: hidden;
+    text-align: center;
+    animation: cardEntrance 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes cardEntrance {
+    from { opacity: 0; transform: translateY(50px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Card Inner Canvas (Firecrackers) */
+  #inner-fireworks {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.6;
+  }
+
+  .card-content {
+    position: relative;
+    z-index: 6;
+  }
+
+  /* ===== ORNAMENTAL BORDERS ===== */
+  .border-accent {
+    position: absolute;
+    inset: 15px;
+    border: 1px solid var(--gold);
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .corner-ornament {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    color: var(--gold-dark);
+    z-index: 7;
+  }
+  .corner-tl { top: 20px; left: 20px; }
+  .corner-tr { top: 20px; right: 20px; transform: rotate(90deg); }
+  .corner-bl { bottom: 20px; left: 20px; transform: rotate(-90deg); }
+  .corner-br { bottom: 20px; right: 20px; transform: rotate(180deg); }
+
+  /* ===== CONTENT STYLING ===== */
+  .intro-text {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+
+  .together-with {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 10px;
+  }
+
+  .names-container {
+    margin: 20px 0;
+  }
+
+  .name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.5rem;
+    color: var(--royal-maroon);
+    line-height: 1;
+    margin: 5px 0;
+    text-shadow: 1px 1px 0px rgba(212,168,67,0.3);
+  }
+
+  .ampersand {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 2.5rem;
+    color: var(--gold);
+    display: block;
+    margin: -10px 0;
+  }
+
+  .request-honor {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin: 30px 0;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== EVENT DETAILS ===== */
+  .event-details {
+    margin: 40px 0;
+    padding: 20px;
+    border-top: 1px solid rgba(212,168,67,0.3);
+    border-bottom: 1px solid rgba(212,168,67,0.3);
+  }
+
+  .event-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.2rem;
+    color: var(--royal-maroon);
+    margin-bottom: 15px;
+    letter-spacing: 0.1em;
+  }
+
+  .date-time {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+
+  .venue {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--royal-maroon);
+  }
+
+  .venue-address {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-top: 5px;
+  }
+
+  /* ===== SHEHNAI PLAYERS ===== */
+  .shehnai-section {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    position: relative;
+  }
+
+  .player {
+    width: 80px;
+    height: 80px;
+    color: var(--royal-maroon);
+    opacity: 0.8;
+    animation: sway 3s ease-in-out infinite alternate;
+  }
+
+  .player-right { transform: scaleX(-1); animation-delay: 1.5s; }
+
+  @keyframes sway {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+  }
+
+  @keyframes sway-mirrored {
+    from { transform: scaleX(-1) rotate(-5deg); }
+    to { transform: scaleX(-1) rotate(5deg); }
+  }
+
+  .player-right {
+      animation-name: sway-mirrored;
+  }
+
+  /* ===== FLOATING ELEMENTS ===== */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 15;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 480px) {
+    .invitation-card { padding: 40px 20px; }
+    .name { font-size: 3.5rem; }
+    .shehnai-section { gap: 40px; }
+    .player { width: 60px; height: 60px; }
+  }
+
+</style>
+</head>
+<body>
+
+  <div class="bg-overlay"></div>
+  <div class="bg-pattern"></div>
+
+  <div class="main-container">
+    <div class="invitation-card">
+      <canvas id="inner-fireworks"></canvas>
+      
+      <div class="border-accent"></div>
+      
+      <!-- Corners -->
+      <svg class="corner-ornament corner-tl" viewBox="0 0 100 100">
+        <path d="M10 10 L40 10 M10 10 L10 40 M10 10 Q10 10 20 20" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="10" cy="10" r="3" fill="currentColor"/>
+      </svg>
+      <svg class="corner-ornament corner-tr" viewBox="0 0 100 100">
+        <path d="M10 10 L40 10 M10 10 L10 40 M10 10 Q10 10 20 20" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="10" cy="10" r="3" fill="currentColor"/>
+      </svg>
+      <svg class="corner-ornament corner-bl" viewBox="0 0 100 100">
+        <path d="M10 10 L40 10 M10 10 L10 40 M10 10 Q10 10 20 20" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="10" cy="10" r="3" fill="currentColor"/>
+      </svg>
+      <svg class="corner-ornament corner-br" viewBox="0 0 100 100">
+        <path d="M10 10 L40 10 M10 10 L10 40 M10 10 Q10 10 20 20" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="10" cy="10" r="3" fill="currentColor"/>
+      </svg>
+
+      <div class="card-content">
+        <div class="intro-text">Shree Ganeshay Namah</div>
+        
+        <p class="together-with">Together with their families</p>
+        
+        <div class="names-container">
+          <h1 class="name">Nisha</h1>
+          <span class="ampersand">&amp;</span>
+          <h1 class="name">Sagar</h1>
+        </div>
+        
+        <p class="request-honor">
+          request the honor of your presence<br>
+          on the auspicious occasion of their wedding
+        </p>
+        
+        <div class="event-details">
+          <div class="event-title">Wedding Ceremony</div>
+          <div class="date-time">Thursday, May 14th, 2026</div>
+          <div class="date-time">11:00 AM onwards</div>
+          <div class="venue">Om Mangal Karyalaya</div>
+          <div class="venue-address">Balapur Road, Akola</div>
+        </div>
+
+        <div class="event-details" style="border-top: none;">
+          <div class="event-title">Reception</div>
+          <div class="date-time">Friday, May 15th, 2026</div>
+          <div class="date-time">7:00 PM onwards</div>
+          <div class="venue">Renuka Mangalam</div>
+          <div class="venue-address">Ram Nagar, Patur, Akola</div>
+        </div>
+
+        <div class="shehnai-section">
+          <!-- Shehnai Player Left -->
+          <svg class="player player-left" viewBox="0 0 100 100">
+            <path d="M30 90 Q30 50 50 40 L60 35 Q65 30 70 35 L90 55 L85 60 L70 45 L65 50 L80 90 Z" fill="currentColor"/>
+            <circle cx="60" cy="25" r="10" fill="currentColor"/>
+            <path d="M70 35 L95 60" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          
+          <!-- Shehnai Player Right -->
+          <svg class="player player-right" viewBox="0 0 100 100">
+            <path d="M30 90 Q30 50 50 40 L60 35 Q65 30 70 35 L90 55 L85 60 L70 45 L65 50 L80 90 Z" fill="currentColor"/>
+            <circle cx="60" cy="25" r="10" fill="currentColor"/>
+            <path d="M70 35 L95 60" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <p class="venue-address" style="margin-top: 30px;">With Love & Blessings — The Families</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ====================================================
+       INNER FIREWORKS ENGINE
+       ==================================================== */
+    const canvas = document.getElementById('inner-fireworks');
+    const ctx = canvas.getContext('2d');
+    
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const particles = [];
+    const colors = ['#d4a843', '#f0cc6e', '#ff6b6b', '#ffffff', '#8b1a2f'];
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 3 + 1;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.015 + 0.01;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.05; // gravity
+        this.alpha -= this.decay;
+      }
+      draw() {
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function createExplosion(x, y) {
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 30; i++) {
+        particles.push(new Particle(x, y, color));
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      if (Math.random() < 0.05) {
+        createExplosion(Math.random() * canvas.width, Math.random() * canvas.height * 0.7);
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+        if (particles[i].alpha <= 0) particles.splice(i, 1);
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    /* ====================================================
+       FLOATING PETALS
+       ==================================================== */
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      const size = Math.random() * 10 + 5;
+      petal.style.width = size + 'px';
+      petal.style.height = size + 'px';
+      petal.style.background = Math.random() > 0.5 ? '#f4b8c1' : '#e8879a';
+      petal.style.borderRadius = '0 50% 0 50%';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.top = '-20px';
+      petal.style.opacity = Math.random();
+      
+      const duration = Math.random() * 5 + 5;
+      petal.style.animationDuration = duration + 's';
+      
+      document.body.appendChild(petal);
+      
+      setTimeout(() => petal.remove(), duration * 1000);
+    }
+
+    setInterval(createPetal, 300);
+
+  </script>
+</body>
+</html>
